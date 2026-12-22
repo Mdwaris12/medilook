@@ -1,0 +1,218 @@
+/* =====================================================
+   GET QUOTE POPUP (matches the site's teal theme)
+===================================================== */
+.quote-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+  padding: 16px;
+  animation: quoteFade 0.2s ease;
+}
+
+.quote-modal {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 14px;
+  padding: 28px 24px 22px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: quoteUp 0.25s ease;
+}
+
+.quote-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #666;
+}
+
+.quote-modal h3 {
+  font-size: 22px;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.quote-product {
+  font-weight: 600;
+  color: #00b7d4;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.quote-sub {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.quote-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quote-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid #e3f4f7;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #222;
+  background: #f6faff;
+  transition: 0.2s ease;
+  text-align: left;
+}
+
+.quote-option:hover {
+  border-color: #25d366;
+  background: #effcf3;
+  transform: translateY(-2px);
+}
+
+.quote-wa-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quote-option-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.quote-option-text small {
+  color: #666;
+  font-size: 13px;
+}
+
+.quote-call {
+  display: inline-block;
+  margin-top: 16px;
+  color: #00b7d4;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* =====================================================
+   FLOATING WHATSAPP BUTTON
+   Hidden at the top of the page, slides in after scrolling.
+   The label appears on hover (desktop only).
+===================================================== */
+.wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wa-float.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Soft pulse ring */
+.wa-float.is-visible::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #25d366;
+  z-index: -1;
+  animation: waPulse 2.4s ease-out infinite;
+}
+
+.wa-float svg {
+  flex-shrink: 0;
+}
+
+.wa-float-label {
+  max-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: max-width 0.35s ease, margin 0.35s ease;
+}
+
+@media (hover: hover) {
+  .wa-float:hover .wa-float-label {
+    max-width: 220px;
+    margin-left: 10px;
+  }
+}
+
+.wa-float:hover {
+  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.55);
+}
+
+@keyframes waPulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  .wa-float {
+    right: 14px;
+    bottom: 14px;
+    height: 52px;
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float.is-visible::before {
+    animation: none;
+  }
+}
+
+@keyframes quoteFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes quoteUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .wa-float {
+    right: 14px;
+    bottom: 14px;
+    width: 50px;
+    height: 50px;
+  }
+}

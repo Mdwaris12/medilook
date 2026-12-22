@@ -1,0 +1,285 @@
+/* =====================================================
+   FOOTER
+   Full width, same side spacing as the header (--page-gutter).
+===================================================== */
+.site-footer {
+  margin-top: 40px;
+  background: #0e2041;
+  color: #c9d2e0;
+}
+
+/* =====================================================
+   TOP: brand | quick links | categories | contact
+===================================================== */
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 48px;
+  padding: 64px var(--page-gutter, 20px) 48px;
+}
+
+.ft-col {
+  min-width: 0;
+}
+
+/* Brand column */
+.ft-logo {
+  display: inline-flex;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.ft-logo img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.ft-text {
+  max-width: 360px;
+  margin-bottom: 22px;
+  color: #c9d2e0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ft-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px;
+  background: #25d366;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ft-quote-btn:hover {
+  background: #1ebe5a;
+  transform: translateY(-2px);
+}
+
+.ft-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.ft-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.ft-social a:hover {
+  background: #00b7d4;
+}
+
+/* Column titles */
+.ft-title {
+  position: relative;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ft-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: #00b7d4;
+}
+
+/* Link lists */
+.ft-links {
+  list-style: none;
+}
+
+.ft-links li {
+  margin-bottom: 12px;
+}
+
+.ft-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c9d2e0;
+  font-size: 15px;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ft-links a svg {
+  flex-shrink: 0;
+  color: #00b7d4;
+  transition: transform 0.2s ease;
+}
+
+.ft-links a:hover {
+  color: #fff;
+}
+
+.ft-links a:hover svg {
+  transform: translateX(3px);
+}
+
+/* Contact list */
+.ft-contact {
+  list-style: none;
+}
+
+.ft-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ft-contact svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: #00b7d4;
+}
+
+.ft-contact address {
+  font-style: normal;
+}
+
+.ft-contact a {
+  color: #c9d2e0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.ft-contact a:hover {
+  color: #fff;
+}
+
+/* =====================================================
+   BOTTOM BAR
+===================================================== */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  /* Extra right padding keeps the text clear of the floating WhatsApp button */
+  padding: 20px calc(var(--page-gutter, 20px) + 76px) 20px
+    var(--page-gutter, 20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #09152c;
+  color: #9aa6ba;
+  font-size: 14px;
+}
+
+.fb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.fb-links a {
+  color: #9aa6ba;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.fb-links a:hover {
+  color: #00b7d4;
+}
+
+.fb-dev span {
+  color: #fff;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.fb-dev:hover span {
+  color: #ff5a5f;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+/* Small laptops & tablets (≤ 1199px): 2 x 2 grid */
+@media (max-width: 1199px) {
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+    padding-top: 52px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Phones (≤ 575px): single column */
+@media (max-width: 575px) {
+  .site-footer {
+    margin-top: 24px;
+  }
+
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 40px;
+    padding-bottom: 32px;
+  }
+
+  .ft-text {
+    font-size: 14px;
+  }
+
+  .ft-quote-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ft-title {
+    margin-bottom: 16px;
+  }
+
+  .ft-links li {
+    margin-bottom: 10px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: var(--page-gutter, 12px);
+    padding-bottom: 84px; /* room for the floating WhatsApp button */
+    font-size: 13px;
+  }
+}

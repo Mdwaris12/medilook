@@ -1,0 +1,521 @@
+/* =====================================================
+   PROMO BANNERS (home page)
+   Full width, same side spacing as the header (--page-gutter).
+   Each photo is anchored to one side and fades into a soft
+   background, so it never gets stretched on wide screens.
+===================================================== */
+.promo-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0 var(--page-gutter, 20px);
+  margin: 72px 0;
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+.promo-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 380px;
+  padding: 48px;
+  border-radius: 24px;
+  border: 1px solid rgba(14, 32, 65, 0.06);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 1px 2px rgba(14, 32, 65, 0.04),
+    0 12px 32px rgba(14, 32, 65, 0.08);
+  /* "translate" is used for the hover lift so it does not conflict
+     with the "transform" used by the reveal animation */
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+
+  /* Initial state for the reveal animation */
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Backgrounds match the empty area of each photo */
+.promo-text-left {
+  background: linear-gradient(120deg, #f7f9fb 0%, #eef3f6 55%, #e6eef3 100%);
+}
+
+.promo-text-right {
+  justify-content: flex-end;
+  text-align: right;
+  background: linear-gradient(240deg, #e3f8fc 0%, #d6f3fa 55%, #ccf0f8 100%);
+}
+
+/* Reveal when the section enters the viewport */
+.promo-wrapper.is-visible .promo-box {
+  animation: promoReveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s)
+    forwards;
+}
+
+.promo-box:hover {
+  translate: 0 -6px;
+  box-shadow:
+    0 2px 4px rgba(14, 32, 65, 0.05),
+    0 24px 48px rgba(14, 32, 65, 0.14);
+}
+
+/* =====================================================
+   PHOTO
+===================================================== */
+.promo-media {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 62%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.promo-text-left .promo-media {
+  right: 0;
+  /* Fade the left edge of the photo into the background */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+}
+
+.promo-text-right .promo-media {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 30%);
+}
+
+.promo-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.promo-text-left .promo-media img {
+  object-position: right center;
+}
+
+.promo-text-right .promo-media img {
+  object-position: left center;
+}
+
+/* Slow zoom on hover */
+.promo-box:hover .promo-media img {
+  transform: scale(1.08);
+}
+
+/* =====================================================
+   DECORATIVE BLOBS (soft floating glow)
+===================================================== */
+.promo-blob {
+  position: absolute;
+  z-index: -2;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: promoFloat 9s ease-in-out infinite alternate;
+}
+
+.promo-blob-1 {
+  width: 220px;
+  height: 220px;
+  background: #7fe3f0;
+}
+
+.promo-blob-2 {
+  width: 160px;
+  height: 160px;
+  background: #b9f0d6;
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+
+.promo-text-left .promo-blob-1 {
+  top: -60px;
+  left: -40px;
+}
+.promo-text-left .promo-blob-2 {
+  bottom: -50px;
+  left: 30%;
+}
+.promo-text-right .promo-blob-1 {
+  top: -60px;
+  right: -40px;
+}
+.promo-text-right .promo-blob-2 {
+  bottom: -50px;
+  right: 30%;
+}
+
+/* =====================================================
+   LIGHT SWEEP (on hover)
+===================================================== */
+.promo-shine {
+  position: absolute;
+  top: 0;
+  left: -75%;
+  z-index: 1;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.promo-box:hover .promo-shine {
+  animation: promoShine 1s ease;
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+.promo-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* Never wider than half the card, so text stays off the photo */
+  max-width: min(380px, 50%);
+}
+
+.promo-text-left .promo-info {
+  align-items: flex-start;
+}
+
+.promo-text-right .promo-info {
+  align-items: flex-end;
+}
+
+/* Staggered entrance for each line of content */
+.promo-info > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.promo-wrapper.is-visible .promo-info > * {
+  animation: promoFadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.promo-wrapper.is-visible .promo-info > :nth-child(1) {
+  animation-delay: calc(var(--delay) + 0.35s);
+}
+.promo-wrapper.is-visible .promo-info > :nth-child(2) {
+  animation-delay: calc(var(--delay) + 0.45s);
+}
+.promo-wrapper.is-visible .promo-info > :nth-child(3) {
+  animation-delay: calc(var(--delay) + 0.55s);
+}
+.promo-wrapper.is-visible .promo-info > :nth-child(4) {
+  animation-delay: calc(var(--delay) + 0.65s);
+}
+.promo-wrapper.is-visible .promo-info > :nth-child(5) {
+  animation-delay: calc(var(--delay) + 0.75s);
+}
+
+/* Tag pill */
+.promo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 183, 212, 0.25);
+  color: #0097b2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.promo-tag-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00b7d4;
+}
+
+.promo-tag-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #00b7d4;
+  animation: promoPulse 1.8s ease-out infinite;
+}
+
+/* Heading */
+.promo-heading {
+  color: #0e2041;
+  font-size: clamp(26px, 2.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.promo-text {
+  color: #475467;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+/* Button */
+.promo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: #0e2041;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(14, 32, 65, 0.25);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.promo-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.promo-btn:hover {
+  background: #00b7d4;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 183, 212, 0.35);
+}
+
+.promo-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* Badge */
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  color: #344054;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.promo-badge img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+@keyframes promoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes promoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes promoFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(30px, 20px) scale(1.15);
+  }
+}
+
+@keyframes promoShine {
+  from {
+    left: -75%;
+  }
+  to {
+    left: 130%;
+  }
+}
+
+@keyframes promoPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+/* Small laptops (≤ 1199px) */
+@media (max-width: 1199px) {
+  .promo-box {
+    min-height: 340px;
+    padding: 36px;
+  }
+
+  .promo-media {
+    width: 58%;
+  }
+
+  .promo-text {
+    font-size: 14.5px;
+  }
+}
+
+/* Tablets (≤ 991px): banners stack */
+@media (max-width: 991px) {
+  .promo-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin: 56px 0;
+  }
+
+  .promo-box {
+    min-height: 320px;
+  }
+
+  .promo-media {
+    width: 60%;
+  }
+}
+
+/* Phones (≤ 575px): photo fills the card, text sits on a soft overlay */
+@media (max-width: 575px) {
+  .promo-wrapper {
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .promo-box {
+    min-height: 300px;
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .promo-media {
+    width: 100%;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  /* Readability overlay over the photo */
+  .promo-text-left .promo-media::after,
+  .promo-text-right .promo-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .promo-text-left .promo-media::after {
+    background: linear-gradient(
+      to right,
+      rgba(247, 249, 251, 0.96) 35%,
+      rgba(247, 249, 251, 0.4) 100%
+    );
+  }
+
+  .promo-text-right .promo-media::after {
+    background: linear-gradient(
+      to left,
+      rgba(227, 248, 252, 0.96) 35%,
+      rgba(227, 248, 252, 0.4) 100%
+    );
+  }
+
+  .promo-info {
+    max-width: 80%;
+    gap: 10px;
+  }
+
+  .promo-heading {
+    font-size: 22px;
+  }
+
+  .promo-text {
+    font-size: 13.5px;
+  }
+
+  .promo-btn {
+    padding: 11px 20px;
+    font-size: 14px;
+  }
+
+  .promo-badge {
+    font-size: 12px;
+  }
+
+  .promo-badge img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY — respect "reduce motion"
+===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .promo-box,
+  .promo-info > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .promo-wrapper.is-visible .promo-box,
+  .promo-wrapper.is-visible .promo-info > *,
+  .promo-blob,
+  .promo-tag-dot::after,
+  .promo-box:hover .promo-shine {
+    animation: none;
+  }
+
+  .promo-box:hover {
+    translate: none;
+  }
+
+  .promo-box:hover .promo-media img {
+    transform: none;
+  }
+}

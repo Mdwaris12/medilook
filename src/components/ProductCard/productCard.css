@@ -1,0 +1,155 @@
+/* =====================================================
+   PRODUCT CARD
+   The card always fills its grid cell (width: 100%),
+   so spacing between cards is controlled only by the grid gap.
+===================================================== */
+.product-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #edf1f5;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(14, 32, 65, 0.05);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(14, 32, 65, 0.1);
+}
+
+/* =====================================================
+   IMAGE
+===================================================== */
+.product-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f6f9fb;
+}
+
+.product-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img img {
+  transform: scale(1.05);
+}
+
+/* =====================================================
+   INFO
+===================================================== */
+.product-name {
+  margin: 14px 16px 6px;
+  color: #1d2939;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-price {
+  margin: 0 16px 14px;
+  color: #0e2041;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+   Always visible and pinned to the bottom of the card,
+   so every card in a row lines up.
+===================================================== */
+.product-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding: 0 16px 16px;
+}
+
+.product-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 6px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* Secondary button (View Details / Add to Cart) */
+.add-cart-btn {
+  background: #fff;
+  border: 1px solid #333;
+  color: #333;
+}
+
+.add-cart-btn:hover {
+  background: #f2f4f7;
+}
+
+/* Primary button (Get Quote / Buy Now) */
+.buy-now-btn {
+  background: #333;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.buy-now-btn:hover {
+  background: #000;
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   TOUCH DEVICES (no hover effects)
+===================================================== */
+@media (hover: none) {
+  .product-card:hover {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(14, 32, 65, 0.05);
+  }
+
+  .product-card:hover .product-img img {
+    transform: none;
+  }
+}
+
+/* =====================================================
+   PHONES (≤ 575px) — 2-column grid, stacked buttons
+===================================================== */
+@media (max-width: 575px) {
+  .product-name {
+    margin: 10px 10px 4px;
+    font-size: 0.9rem;
+  }
+
+  .product-price {
+    margin: 0 10px 10px;
+    font-size: 0.95rem;
+  }
+
+  .product-actions {
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 10px 10px;
+  }
+
+  .product-actions button {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+}
